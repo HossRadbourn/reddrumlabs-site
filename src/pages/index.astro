@@ -195,7 +195,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <p class="loc">📍 {facility.location} · {settings.addressLine1}</p>
             {facility.features.map((f) => (<div class="feature"><h3>{f.title}</h3><p>{f.text}</p></div>))}
           </div>
-          <img class="facility-img" src={facility.image} alt="Red Drum Labs facility" loading="lazy" />
+          <img class="facility-img" src={encodeURI(facility.image)} alt="Red Drum Labs facility" loading="lazy" />
         </div>
 
         <div class="gallery-head">
@@ -208,7 +208,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <div class="gallery" tabindex="0">
           {gallery.photos.map((p) => (
             <figure>
-              <img src={p.image} alt={p.title} loading="lazy" />
+              <img src={encodeURI(p.image)} alt={p.title} loading="lazy" />
               <figcaption><strong>{p.title}</strong><span>{p.caption}</span></figcaption>
             </figure>
           ))}
