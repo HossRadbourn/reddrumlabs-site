@@ -1,0 +1,343 @@
+---
+import settings from '../data/settings.json';
+import home from '../data/home.json';
+import gallery from '../data/gallery.json';
+import '../styles/site.css';
+
+const { hero, services, travel, methodology, chain, tiers, facility, why, exposure, capabilities, contact } = home;
+const telHref = 'tel:' + settings.phone.replace(/[^0-9+]/g, '');
+const nav = [
+  ['Services', '#services'], ['Travel Risk', '#travel-risk'], ['Methodology', '#methodology'],
+  ['Facility', '#facility'], ['Why RDL', '#why-rdl'], ['Contact', '#contact'],
+];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{settings.siteTitle}</title>
+  <meta name="description" content={settings.metaDescription} />
+  <link rel="icon" href={settings.logo} />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand">
+        <img src={settings.logo} alt="" width="36" height="36" />
+        <span><strong>{settings.brandName}</strong><small>{settings.brandTagline}</small></span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav">
+        {nav.map(([label, href]) => <a href={href}>{label}</a>)}
+        <img src={settings.badge} alt="SDVOSB" class="nav-badge" width="40" height="40" />
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" style={`--hero-bg:url('${hero.background}')`}>
+      <div class="wrap">
+        <p class="status"><span class="dot"></span>{hero.status}</p>
+        <h1>{hero.title}</h1>
+        <p class="tagline">{hero.tagline}</p>
+        <p class="lead">{hero.intro}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#services">Explore Services</a>
+          <a class="btn btn-ghost" href="#contact">Request Assessment</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="wrap">
+        <p class="kicker">// {services.kicker}</p>
+        <h2>{services.heading}</h2>
+        <p class="lead narrow">{services.intro}</p>
+        <div class="grid cards">
+          {services.items.map((s) => (
+            <article class="card">
+              <p class="code">{s.code}</p>
+              <h3>{s.title}</h3>
+              <p>{s.description}</p>
+              <p class="output"><span>Output</span>{s.output}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="travel-risk" class="section alt">
+      <div class="wrap">
+        <p class="kicker">// {travel.kicker}</p>
+        <h2>{travel.heading}</h2>
+        <p class="lead narrow">{travel.intro}</p>
+
+        <form id="travel-form" class="stepper" name="travel-consultation" method="POST" data-netlify="true" netlify-honeypot="company-website">
+          <input type="hidden" name="form-name" value="travel-consultation" />
+          <p class="hp"><label>Leave blank <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
+          <ol class="tabs" aria-hidden="true">
+            <li class="active">Travel Details</li><li>Concerns</li><li>Services</li><li>Contact</li>
+          </ol>
+
+          <fieldset class="step active" data-step="1">
+            <legend>Step 1 of 4 · Travel Details</legend>
+            <p class="hint">Our analysts use this information to tailor your assessment.</p>
+            <div class="fields">
+              <label>Destination Country / Region *<input name="destination" required /></label>
+              <label>City / Cities (optional)<input name="cities" /></label>
+              <label>Departure Date *<input type="date" name="departure" required /></label>
+              <label>Return Date *<input type="date" name="return" required /></label>
+              <label>Purpose of Travel *
+                <select name="purpose" required>
+                  <option value="">Select purpose...</option>
+                  {travel.purposes.map((p) => <option>{p}</option>)}
+                </select>
+              </label>
+              <label class="full">Prior Experience in Region<textarea name="prior-experience" rows="3"></textarea></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2">
+            <legend>Step 2 of 4 · Personal Concerns</legend>
+            <p class="hint">Your concerns help us prioritize our recommendations.</p>
+            <div class="fields">
+              <label class="full">Security Concerns<textarea name="security-concerns" rows="3"></textarea></label>
+              <label class="full">Medical Considerations<textarea name="medical" rows="3"></textarea></label>
+              <label class="full">Physical Security Concerns<textarea name="physical-security" rows="3"></textarea></label>
+              <label class="full">Additional Notes<textarea name="notes" rows="3"></textarea></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3">
+            <legend>Step 3 of 4 · Select Services</legend>
+            <p class="hint">Choose one or more services.</p>
+            <div class="checks">
+              {travel.serviceOptions.map((o) => (
+                <label class="check"><input type="checkbox" name="services" value={o} /> <span>{o}</span></label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="4">
+            <legend>Step 4 of 4 · Contact Information</legend>
+            <p class="hint">A subject matter expert will confirm your consultation.</p>
+            <p class="notice">{travel.reportNotice}</p>
+            <div class="fields">
+              <label>First Name *<input name="first-name" required autocomplete="given-name" /></label>
+              <label>Last Name *<input name="last-name" required autocomplete="family-name" /></label>
+              <label>Email Address *<input type="email" name="email" required autocomplete="email" /></label>
+              <label>Phone Number<input type="tel" name="phone" autocomplete="tel" /></label>
+              <label>Organization<input name="organization" autocomplete="organization" /></label>
+              <label>Your Role / Title<input name="role" autocomplete="organization-title" /></label>
+            </div>
+          </fieldset>
+
+          <div class="step-nav">
+            <button type="button" class="btn btn-ghost" data-back hidden>Back</button>
+            <button type="button" class="btn btn-primary" data-next>Continue</button>
+            <button type="submit" class="btn btn-primary" data-submit hidden>Submit Request</button>
+          </div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="success" hidden>
+            <h3>{travel.successTitle}</h3>
+            <p>{travel.successText}</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="methodology" class="section">
+      <div class="wrap">
+        <p class="kicker">// {methodology.kicker}</p>
+        <h2>{methodology.heading}</h2>
+        <div class="grid four">
+          {methodology.steps.map((s, i) => (
+            <div class="step-card"><span class="num">{pad(i + 1)}</span><h3>{s.title}</h3><p>{s.text}</p></div>
+          ))}
+        </div>
+
+        <div class="chain">
+          <p class="kicker">// {chain.kicker}</p>
+          <h3>{chain.heading}</h3>
+          <p>{chain.text}</p>
+          <ol class="chain-steps">
+            {chain.steps.map((s, i) => <li><span>Step {i + 1}</span>{s}</li>)}
+          </ol>
+        </div>
+
+        <div class="tiers-block">
+          <p class="kicker">// {tiers.kicker}</p>
+          <h3>{tiers.heading}</h3>
+          <div class="grid three">
+            {tiers.items.map((t) => (
+              <article class="card tier">
+                <p class="code">{t.label}</p>
+                <h4>{t.name}</h4>
+                <p class="tier-tag">{t.tagline}</p>
+                <ul>{t.features.map((f) => <li>{f}</li>)}</ul>
+                <a class="btn btn-ghost" href="#contact">Request Assessment</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="facility" class="section alt">
+      <div class="wrap">
+        <p class="kicker">// {facility.kicker}</p>
+        <h2>{facility.heading}</h2>
+        <div class="split">
+          <div>
+            <p class="lead">{facility.intro}</p>
+            <p class="loc">📍 {facility.location} · {settings.addressLine1}</p>
+            {facility.features.map((f) => (<div class="feature"><h3>{f.title}</h3><p>{f.text}</p></div>))}
+          </div>
+          <img class="facility-img" src={facility.image} alt="Red Drum Labs facility" loading="lazy" />
+        </div>
+
+        <div class="gallery-head">
+          <p class="kicker">// {gallery.heading}</p>
+          <div class="gallery-ctrls">
+            <button type="button" data-gal="-1" aria-label="Previous photo">&#8592;</button>
+            <button type="button" data-gal="1" aria-label="Next photo">&#8594;</button>
+          </div>
+        </div>
+        <div class="gallery" tabindex="0">
+          {gallery.photos.map((p) => (
+            <figure>
+              <img src={p.image} alt={p.title} loading="lazy" />
+              <figcaption><strong>{p.title}</strong><span>{p.caption}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="why-rdl" class="section">
+      <div class="wrap">
+        <p class="kicker">// {why.kicker}</p>
+        <h2>{why.heading}</h2>
+        <div class="grid three">
+          {why.items.map((w) => (<div class="card"><h3>{w.title}</h3><p>{w.text}</p></div>))}
+        </div>
+
+        <div class="sub-block">
+          <p class="kicker">// {exposure.kicker}</p>
+          <h3>{exposure.heading}</h3>
+          <div class="grid five">
+            {exposure.items.map((e) => (
+              <div class="card small"><h4>{e.place}</h4><ul>{e.threats.map((t) => <li>{t}</li>)}</ul></div>
+            ))}
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <p class="kicker">// {capabilities.kicker}</p>
+          <h3>{capabilities.heading}</h3>
+          <ul class="cap-list">
+            {capabilities.items.map((c) => (<li><strong>{c.title}</strong><span>{c.text}</span></li>))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="wrap">
+        <p class="kicker">// {contact.kicker}</p>
+        <h2>{contact.heading}</h2>
+        <p class="lead narrow">{contact.text}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={`mailto:${settings.email}?subject=Assessment%20Request`}>Request Assessment</a>
+          <a class="btn btn-ghost" href={telHref}>Call Direct</a>
+        </div>
+        <div class="grid three contact-info">
+          <div><p class="code">Email</p><a href={`mailto:${settings.email}`}>{settings.email}</a><br /><a href={`mailto:${settings.directEmail}`}>{settings.directEmail}</a></div>
+          <div><p class="code">Phone</p><a href={telHref}>{settings.phone}</a><br /><span>{settings.principalName}, {settings.principalTitle}</span></div>
+          <div><p class="code">Location</p><span>{settings.addressLine1}<br />{settings.addressLine2}</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <img src={settings.logo} alt="Red Drum Labs" width="48" height="48" />
+        <p>{settings.footerText}</p>
+        <img src={settings.badge} alt="SDVOSB" width="56" height="56" />
+      </div>
+      <div><p class="code">Navigation</p>{nav.map(([label, href]) => <a href={href}>{label}</a>)}</div>
+      <div><p class="code">Contact</p><a href={`mailto:${settings.email}`}>{settings.email}</a><a href={telHref}>{settings.phone}</a><span>{settings.addressLine1}, {settings.addressLine2}</span></div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© {new Date().getFullYear()} Red Drum Labs LLC. All rights reserved.</span>
+      <span>{settings.footerTag}</span>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.querySelector('.menu-btn');
+    const navEl = document.getElementById('nav');
+    btn?.addEventListener('click', () => {
+      const open = navEl!.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    navEl?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => navEl.classList.remove('open')));
+
+    const gal = document.querySelector<HTMLElement>('.gallery');
+    document.querySelectorAll<HTMLButtonElement>('[data-gal]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const w = gal!.querySelector('figure')!.getBoundingClientRect().width + 16;
+        gal!.scrollBy({ left: Number(b.dataset.gal) * w, behavior: 'smooth' });
+      })
+    );
+
+    const form = document.getElementById('travel-form') as HTMLFormElement;
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>('.step')];
+    const tabs = [...form.querySelectorAll('.tabs li')];
+    const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const err = form.querySelector<HTMLElement>('.form-error')!;
+    let cur = 0;
+    const show = (i: number) => {
+      cur = i;
+      steps.forEach((s, j) => s.classList.toggle('active', j === i));
+      tabs.forEach((t, j) => t.classList.toggle('active', j <= i));
+      back.hidden = i === 0;
+      next.hidden = i === steps.length - 1;
+      submit.hidden = i !== steps.length - 1;
+    };
+    const valid = () => {
+      for (const el of steps[cur].querySelectorAll<HTMLInputElement>('input,select,textarea')) {
+        if (!el.checkValidity()) { el.reportValidity(); return false; }
+      }
+      return true;
+    };
+    next.addEventListener('click', () => { if (valid()) show(cur + 1); });
+    back.addEventListener('click', () => show(cur - 1));
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!valid()) return;
+      err.hidden = true;
+      submit.disabled = true;
+      try {
+        const body = new URLSearchParams(new FormData(form) as any).toString();
+        const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+        if (!res.ok) throw new Error(String(res.status));
+        steps.forEach((s) => s.classList.remove('active'));
+        form.querySelector('.step-nav')!.setAttribute('hidden', '');
+        form.querySelector('.tabs')!.setAttribute('hidden', '');
+        form.querySelector<HTMLElement>('.success')!.hidden = false;
+      } catch {
+        err.textContent = 'Something went wrong sending your request. Please try again or email us directly.';
+        err.hidden = false;
+        submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

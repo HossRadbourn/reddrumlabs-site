@@ -1,0 +1,105 @@
+{
+  "hero": {
+    "status": "Systems Active · Threat Monitoring Online",
+    "title": "Your Personal Intelligence Agency.",
+    "tagline": "Intelligence led. Prevention focused. Passive. Non-intrusive. Real world.",
+    "intro": "We deliver adversarial assessments and protective technology that stop intrusions, data theft, and exploitation before they threaten your position or reputation.",
+    "background": "/images/site/hero-bg.svg"
+  },
+  "services": {
+    "kicker": "Operational Capabilities",
+    "heading": "Commercial Security Services",
+    "intro": "Built for executives, high-net-worth individuals, and organizations that need real intelligence, not a vendor checklist.",
+    "items": [
+      { "code": "RTD-001", "title": "Remote Threat Discovery", "description": "Mapping of adversary-accessible data across the surface, deep, and dark web, including breach and credential analysis, pattern-of-life modeling, and exploitation vector mapping.", "output": "A clear picture of what exists about you." },
+      { "code": "ERA-002", "title": "Enterprise Risk & Threat Assessment", "description": "Risk across digital, physical, behavioral, and organizational domains, including relationships, routines, and infrastructure.", "output": "Where you are vulnerable, and why." },
+      { "code": "PES-003", "title": "Privacy Engineering & Data Broker Suppression", "description": "Removal of identifiers and linkage points from commercial and open-source databases, with continuous suppression as new data appears.", "output": "A smaller footprint and broken linkage chains." },
+      { "code": "DOB-004", "title": "Data Obfuscation", "description": "A proprietary method of saturating OSINT sources with data to make targeting harder. Best paired with RTD and PES.", "output": "Adversary confusion through data noise." },
+      { "code": "BNM-005", "title": "Behavioral Narrative Monitoring", "description": "Detection of online chatter, doxing, targeted campaigns, or geographic interest in you, ongoing or retrospective.", "output": "Early warning." },
+      { "code": "TRA-006", "title": "Travel Pattern Risk Analysis", "description": "Mapping of data, trends, tactics, and timing exposure in high-risk jurisdictions, tailored to your itinerary, with retained concierge consultant access.", "output": "Itinerary-based risk intelligence and concierge access." },
+      { "code": "CMS-007", "title": "Continuous Monitoring Service", "description": "Ongoing monitoring of open, commercial, and breached sources, with monthly reports that include a findings log, risk level, action items, and an executive summary suitable for legal counsel.", "output": "Persistent visibility with monthly reporting." }
+    ]
+  },
+  "travel": {
+    "kicker": "Travel Risk Consultation",
+    "heading": "Plan Your Journey Securely",
+    "intro": "We partner with organizations and travelers to provide security intelligence, pre-travel briefings, and hands-on training.",
+    "purposes": ["Business / Corporate", "Government / Official", "Personal / Leisure", "Humanitarian / NGO", "Media / Journalism", "Other"],
+    "serviceOptions": ["Travel Risk Report", "Pre-Travel Briefing", "Travel Pattern Risk Analysis (TRA-006)", "Defensive Traveler Training", "Defensive Traveler Kit (DTK)", "Concierge Consultant Access"],
+    "reportNotice": "If you select the Travel Risk Report, a pre-filled Travel Risk Assessment document will be emailed to you after submission.",
+    "successTitle": "Request Submitted",
+    "successText": "Your request has been sent. A subject matter expert will be in touch to confirm your consultation."
+  },
+  "methodology": {
+    "kicker": "Core Methodology",
+    "heading": "How We Operate",
+    "steps": [
+      { "title": "Identify", "text": "Footprint discovery across the surface, deep, and dark web." },
+      { "title": "Analyze", "text": "Risk assessment across every domain." },
+      { "title": "Mitigate", "text": "Countermeasures, suppression, and protective solutions." },
+      { "title": "Monitor", "text": "Persistent surveillance with ongoing reporting." }
+    ]
+  },
+  "chain": {
+    "kicker": "Threat Attack Chain",
+    "heading": "What Adversaries Do",
+    "text": "Attacks are engineered, not random. RDL intervenes before Step 1 completes.",
+    "steps": ["Data Breach", "Aggregation", "Social Engineering", "Takeover"]
+  },
+  "tiers": {
+    "kicker": "Engagement Models",
+    "heading": "Choose Your Posture",
+    "items": [
+      { "label": "Visibility", "name": "Baseline", "tagline": "Know What Exists.", "features": ["Threat Discovery scan", "Digital Exposure Assessment", "One-time exposure report", "Priority findings summary"] },
+      { "label": "Visibility + Monitoring", "name": "Enhanced", "tagline": "See it. Watch it. Stay ahead.", "features": ["Everything in Baseline", "Ongoing monitoring and alerting", "Quarterly exposure reviews", "New threat notifications", "Analyst-reviewed alerts"] },
+      { "label": "Full Coverage + Advisory", "name": "Comprehensive", "tagline": "Full protection. Full guidance.", "features": ["Everything in Enhanced", "Protective Advisory services", "Incident response support", "Family and staff coverage", "Direct analyst access"] }
+    ]
+  },
+  "facility": {
+    "kicker": "Secure Facility",
+    "heading": "Our Facility",
+    "intro": "Our Richmond Heights, Ohio facility features scenario spaces that replicate commercial, residential, and industrial settings.",
+    "location": "Richmond Heights, OH",
+    "image": "/images/site/facility.svg",
+    "features": [
+      { "title": "Immersive Environments", "text": "Spaces designed to match real conditions, with controlled lighting, sound, and scent." },
+      { "title": "Event Hosting", "text": "A private, secure venue for corporate meetings and events, with boardrooms, breakout spaces, catering, and transportation coordination." }
+    ]
+  },
+  "why": {
+    "kicker": "Why Red Drum Labs",
+    "heading": "What Makes RDL Different",
+    "items": [
+      { "title": "Operational Background", "text": "Experience from real intelligence and threat operations, not vendor certifications." },
+      { "title": "Intelligence Led, Not Tool Led", "text": "Analysis and context, not dashboards. Every output is meant to be acted on." },
+      { "title": "Prevention Over Response", "text": "Most firms act after the damage is done. We work before an incident happens." }
+    ]
+  },
+  "exposure": {
+    "kicker": "Threat Landscape",
+    "heading": "Where You're Exposed",
+    "items": [
+      { "place": "Home", "threats": ["Physical intrusion", "CCTV exploitation", "Digital targeting", "Chained exploitation"] },
+      { "place": "Office", "threats": ["Insider and access risks", "Technical exploitation", "Information harvesting"] },
+      { "place": "Travel", "threats": ["Hotel lock bypasses", "Compromised devices", "Targeted social engineering"] },
+      { "place": "Public Events", "threats": ["Crowd-based threats", "Digital tracking", "Doxing", "Electronic exploitation"] },
+      { "place": "Professional Events", "threats": ["Surveillance and tail risk", "Social engineering", "Supply chain threats"] }
+    ]
+  },
+  "capabilities": {
+    "kicker": "Full-Spectrum Security",
+    "heading": "Comprehensive Capabilities",
+    "items": [
+      { "title": "Risk & Threat Discovery", "text": "Deep and dark web scans, exposure mapping, and travel pattern analysis." },
+      { "title": "Physical & Technical Vulnerability Assessments", "text": "Offices, homes, routes, networks, and devices." },
+      { "title": "Defensive Traveler Training", "text": "Practical skills for family and staff, covering awareness, signature reduction, and secure communications." },
+      { "title": "Defensive Traveler Kits", "text": "Portable tools to block microphones, webcams, malicious USB cables, and hotel lock bypasses." },
+      { "title": "Security Enhancing Services", "text": "TSCM sweeps, device custody monitoring, secure communications, and privacy engineering." }
+    ]
+  },
+  "contact": {
+    "kicker": "Initiate Contact",
+    "heading": "If You Don't Know What's Out There, You're Already Behind.",
+    "text": "Start with a Remote Threat Discovery. Then we build your defense."
+  }
+}

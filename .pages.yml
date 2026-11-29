@@ -1,0 +1,340 @@
+# Pages CMS configuration: controls the editing screens at https://app.pagescms.org
+media:
+  input: public/images/uploads
+  output: /images/uploads
+content:
+  - name: gallery
+    label: "Photo Gallery"
+    type: file
+    path: src/data/gallery.json
+    format: json
+    fields:
+      - name: heading
+        label: "Heading"
+        type: string
+      - name: photos
+        label: "Photos"
+        list: true
+        type: object
+        fields:
+          - name: image
+            label: "Image"
+            type: image
+          - name: title
+            label: "Title"
+            type: string
+          - name: caption
+            label: "Caption"
+            type: string
+  - name: home
+    label: "Page Text & Sections"
+    type: file
+    path: src/data/home.json
+    format: json
+    fields:
+      - name: hero
+        label: "Hero"
+        type: object
+        fields:
+          - name: status
+            label: "Status"
+            type: string
+          - name: title
+            label: "Title"
+            type: string
+          - name: tagline
+            label: "Tagline"
+            type: string
+          - name: intro
+            label: "Intro"
+            type: text
+          - name: background
+            label: "Background"
+            type: image
+      - name: services
+        label: "Services"
+        type: object
+        fields:
+          - name: kicker
+            label: "Kicker"
+            type: string
+          - name: heading
+            label: "Heading"
+            type: string
+          - name: intro
+            label: "Intro"
+            type: text
+          - name: items
+            label: "Items"
+            list: true
+            type: object
+            fields:
+              - name: code
+                label: "Code"
+                type: string
+              - name: title
+                label: "Title"
+                type: string
+              - name: description
+                label: "Description"
+                type: text
+              - name: output
+                label: "Output"
+                type: string
+      - name: travel
+        label: "Travel"
+        type: object
+        fields:
+          - name: kicker
+            label: "Kicker"
+            type: string
+          - name: heading
+            label: "Heading"
+            type: string
+          - name: intro
+            label: "Intro"
+            type: text
+          - name: purposes
+            label: "Purposes"
+            list: true
+            type: string
+          - name: serviceOptions
+            label: "Service Options"
+            list: true
+            type: string
+          - name: reportNotice
+            label: "Report Notice"
+            type: text
+          - name: successTitle
+            label: "Success Title"
+            type: string
+          - name: successText
+            label: "Success Text"
+            type: text
+      - name: methodology
+        label: "Methodology"
+        type: object
+        fields:
+          - name: kicker
+            label: "Kicker"
+            type: string
+          - name: heading
+            label: "Heading"
+            type: string
+          - name: steps
+            label: "Steps"
+            list: true
+            type: object
+            fields:
+              - name: title
+                label: "Title"
+                type: string
+              - name: text
+                label: "Text"
+                type: string
+      - name: chain
+        label: "Chain"
+        type: object
+        fields:
+          - name: kicker
+            label: "Kicker"
+            type: string
+          - name: heading
+            label: "Heading"
+            type: string
+          - name: text
+            label: "Text"
+            type: string
+          - name: steps
+            label: "Steps"
+            list: true
+            type: string
+      - name: tiers
+        label: "Tiers"
+        type: object
+        fields:
+          - name: kicker
+            label: "Kicker"
+            type: string
+          - name: heading
+            label: "Heading"
+            type: string
+          - name: items
+            label: "Items"
+            list: true
+            type: object
+            fields:
+              - name: label
+                label: "Label"
+                type: string
+              - name: name
+                label: "Name"
+                type: string
+              - name: tagline
+                label: "Tagline"
+                type: string
+              - name: features
+                label: "Features"
+                list: true
+                type: string
+      - name: facility
+        label: "Facility"
+        type: object
+        fields:
+          - name: kicker
+            label: "Kicker"
+            type: string
+          - name: heading
+            label: "Heading"
+            type: string
+          - name: intro
+            label: "Intro"
+            type: text
+          - name: location
+            label: "Location"
+            type: string
+          - name: image
+            label: "Image"
+            type: image
+          - name: features
+            label: "Features"
+            list: true
+            type: object
+            fields:
+              - name: title
+                label: "Title"
+                type: string
+              - name: text
+                label: "Text"
+                type: text
+      - name: why
+        label: "Why"
+        type: object
+        fields:
+          - name: kicker
+            label: "Kicker"
+            type: string
+          - name: heading
+            label: "Heading"
+            type: string
+          - name: items
+            label: "Items"
+            list: true
+            type: object
+            fields:
+              - name: title
+                label: "Title"
+                type: string
+              - name: text
+                label: "Text"
+                type: text
+      - name: exposure
+        label: "Exposure"
+        type: object
+        fields:
+          - name: kicker
+            label: "Kicker"
+            type: string
+          - name: heading
+            label: "Heading"
+            type: string
+          - name: items
+            label: "Items"
+            list: true
+            type: object
+            fields:
+              - name: place
+                label: "Place"
+                type: string
+              - name: threats
+                label: "Threats"
+                list: true
+                type: string
+      - name: capabilities
+        label: "Capabilities"
+        type: object
+        fields:
+          - name: kicker
+            label: "Kicker"
+            type: string
+          - name: heading
+            label: "Heading"
+            type: string
+          - name: items
+            label: "Items"
+            list: true
+            type: object
+            fields:
+              - name: title
+                label: "Title"
+                type: string
+              - name: text
+                label: "Text"
+                type: string
+      - name: contact
+        label: "Contact"
+        type: object
+        fields:
+          - name: kicker
+            label: "Kicker"
+            type: string
+          - name: heading
+            label: "Heading"
+            type: string
+          - name: text
+            label: "Text"
+            type: string
+  - name: settings
+    label: "Contact & Site Settings"
+    type: file
+    path: src/data/settings.json
+    format: json
+    fields:
+      - name: siteTitle
+        label: "Site Title"
+        type: string
+      - name: metaDescription
+        label: "Meta Description"
+        type: text
+      - name: brandName
+        label: "Brand Name"
+        type: string
+      - name: brandTagline
+        label: "Brand Tagline"
+        type: string
+      - name: logo
+        label: "Logo"
+        type: image
+      - name: badge
+        label: "Badge"
+        type: image
+      - name: email
+        label: "Email"
+        type: string
+      - name: directEmail
+        label: "Direct Email"
+        type: string
+      - name: phone
+        label: "Phone"
+        type: string
+      - name: principalName
+        label: "Principal Name"
+        type: string
+      - name: principalTitle
+        label: "Principal Title"
+        type: string
+      - name: addressLine1
+        label: "Address Line1"
+        type: string
+      - name: addressLine2
+        label: "Address Line2"
+        type: string
+      - name: footerText
+        label: "Footer Text"
+        type: text
+      - name: footerTag
+        label: "Footer Tag"
+        type: string
+      - name: formNotifyNote
+        label: "Form Notify Note"
+        type: string

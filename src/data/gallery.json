@@ -1,0 +1,13 @@
+{
+  "heading": "Facility Gallery",
+  "photos": [
+    { "image": "/images/gallery/lobby.svg", "title": "Reception & Lobby", "caption": "Professional reception area" },
+    { "image": "/images/gallery/cafe.svg", "title": "Operations Cafe", "caption": "Modern cafe and collaboration space" },
+    { "image": "/images/gallery/china-hotel.svg", "title": "China Hotel Room", "caption": "Geographically accurate scenario environment" },
+    { "image": "/images/gallery/japan-hotel.svg", "title": "Japanese Hotel Room", "caption": "Immersive international setting" },
+    { "image": "/images/gallery/telco-park.svg", "title": "Dense Urban Environment", "caption": "Telco Park urban streetscape simulation" },
+    { "image": "/images/gallery/hotel-hallway.svg", "title": "Hotel Hallway", "caption": "Realistic hospitality corridor" },
+    { "image": "/images/gallery/training-lab.svg", "title": "Training Lab", "caption": "Fully equipped course workspace" },
+    { "image": "/images/gallery/automotive.svg", "title": "Automotive Course", "caption": "Vehicle security training environment" }
+  ]
+}
