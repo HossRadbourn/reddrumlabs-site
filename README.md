@@ -13,7 +13,7 @@ The source for reddrumlabs.com. It is a static site built with [Astro](https://a
 
 To add a photo: open Photo Gallery, click **Add an entry** under Photos, upload the image, type a title and caption, then Save. Photos you upload are stored in `public/images/uploads/`.
 
-Tip: photos look best in landscape (4:3) shape. Very large files slow the page down, so try to keep each one under about 1 MB.
+Tip: photos look best in landscape (4:3) shape. Photos straight from a phone or camera are often too large to upload (you will see a "413" error). Shrink them first: open https://squoosh.app, drop the photo in, set the width to about 1600 pixels, and save as JPG or WebP. Aim for under about 1 MB per photo.
 
 ## Contact form
 
