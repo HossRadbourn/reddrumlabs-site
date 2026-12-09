@@ -1,9 +1,9 @@
 # Apache settings for Namecheap (cPanel) hosting.
 Options -Indexes
+# Always serve the new site's index.html, even if an old index.php is left behind.
+DirectoryIndex index.html
 
 # Hide files that are not meant to be opened in a browser.
 <FilesMatch "^(form-config\.php|\.ftp-deploy-sync-state\.json)$">
   Require all denied
 </FilesMatch>
-
-ErrorDocument 404 /404.html
