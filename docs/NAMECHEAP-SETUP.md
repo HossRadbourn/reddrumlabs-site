@@ -192,7 +192,7 @@ The form has built-in spam protection: a hidden trap field, a minimum fill time,
 ### Step 12. Clean up (once everything works)
 
 - Delete the Netlify site in Netlify so it stops building.
-- After a few weeks without problems, you can delete the `old-site` folder from Step 4 (you still have the downloaded zip).
+- Keep the Step 2 backup file somewhere safe.
 
 ---
 
