@@ -7,3 +7,8 @@ DirectoryIndex index.html
 <FilesMatch "^(form-config\.php|\.ftp-deploy-sync-state\.json)$">
   Require all denied
 </FilesMatch>
+
+# Kept from the previous site: keep PDFs (for example in the client folders) out of search engines.
+<Files ~ "\.pdf$">
+  Header set X-Robots-Tag "noindex, nofollow, noarchive"
+</Files>

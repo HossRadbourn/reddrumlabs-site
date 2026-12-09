@@ -89,20 +89,13 @@ On the cPanel home page, look in the **General Information** panel (usually on t
 
 Note: the address that reddrumlabs.com points to today (162.0.212.2) is the Supersonic CDN, not necessarily your hosting server. Use the number from cPanel.
 
-### Step 4. Clear out the old site files
+### Step 4. Check what is in public_html (usually nothing to move)
 
-The new site is uploaded into `public_html`, but the upload only replaces files with the same name. Old files would stay and could get in the way (for example an old `index.php` could still be shown instead of the new page). So move them out of the way first:
+The upload replaces files with the same name (`index.html`, `.htaccess`) and adds the new ones. It never deletes files it did not upload, so other things in `public_html` keep working.
 
-1. In File Manager, go to your home folder (the house icon or the folder above `public_html`) and click **+ Folder**. Name it `old-site` (it must be **outside** `public_html`).
-2. Open `public_html` and click **Select All**.
-3. **Deselect** (Ctrl-click or Cmd-click) these if they exist, and leave them in place:
-   - `.well-known` (used for the SSL certificate)
-   - `cgi-bin`
+On reddrumlabs.com (checked 2026-12-09) `public_html` holds the old one-page site (`index.html`, `RedDrumLabs.html`, two logo images), a Google verification file, and folders `client1` to `client4`. **Leave all of these in place.** The old `index.html` is simply replaced, and you have it in the Step 2 backup. The PDF no-index rule from the old `.htaccess` is kept in the new one.
 
-   If you don't see files starting with a dot, click **Settings** (top right) and tick **Show Hidden Files (dotfiles)** first. Moving `old-site-backup.zip` along with everything else is fine, since you already downloaded it.
-4. Click **Move**, type the path of the `old-site` folder (File Manager shows the full path when you open it, usually `/home/YOURCPANELUSER/old-site`), and confirm.
-
-The website will show an empty page or an error until Step 8 uploads the new site, so do Steps 4 to 8 in one sitting.
+Only if you find an old `index.php` here would it matter, and the new `.htaccess` already makes `index.html` win.
 
 ### Step 5. Tell cPanel your email lives at Microsoft 365
 
