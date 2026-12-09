@@ -7,6 +7,7 @@
   "badge": "/images/site/sdvosb-badge.svg",
   "email": "clientservices@reddrumlabs.com",
   "directEmail": "dlarson@reddrumlabs.com",
+  "formEmail": "clientservices@reddrumlabs.com",
   "phone": "(919) 935-9553",
   "principalName": "Dave Larson",
   "principalTitle": "Principal",
@@ -14,5 +15,5 @@
   "addressLine2": "Richmond Heights, OH 44143",
   "footerText": "Red Drum Labs LLC is a Service-Disabled Veteran-Owned Small Business (SDVOSB) delivering next-gen data solutions at mission speed. Intelligence led. Prevention focused. Real world.",
   "footerTag": "SDVOSB Certified · Richmond Heights, OH",
-  "formNotifyNote": "Form submissions are emailed to the address set in your hosting dashboard."
+  "formNotifyNote": "Travel Risk form requests are emailed to formEmail (or to email if formEmail is empty)."
 }

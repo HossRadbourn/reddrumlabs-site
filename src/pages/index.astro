@@ -74,8 +74,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <h2>{travel.heading}</h2>
         <p class="lead narrow">{travel.intro}</p>
 
-        <form id="travel-form" class="stepper" name="travel-consultation" method="POST" data-netlify="true" netlify-honeypot="company-website">
-          <input type="hidden" name="form-name" value="travel-consultation" />
+        <form id="travel-form" class="stepper" name="travel-consultation" method="POST" action="/travel-request.php">
+          <input type="hidden" name="form-elapsed" value="" />
           <p class="hp"><label>Leave blank <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
           <ol class="tabs" aria-hidden="true">
             <li class="active">Travel Details</li><li>Concerns</li><li>Services</li><li>Contact</li>
@@ -115,7 +115,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <p class="hint">Choose one or more services.</p>
             <div class="checks">
               {travel.serviceOptions.map((o) => (
-                <label class="check"><input type="checkbox" name="services" value={o} /> <span>{o}</span></label>
+                <label class="check"><input type="checkbox" name="services[]" value={o} /> <span>{o}</span></label>
               ))}
             </div>
           </fieldset>
@@ -302,6 +302,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
     const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
     const err = form.querySelector<HTMLElement>('.form-error')!;
+    const loadedAt = Date.now();
     let cur = 0;
     const show = (i: number) => {
       cur = i;
@@ -324,16 +325,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
       if (!valid()) return;
       err.hidden = true;
       submit.disabled = true;
+      form.querySelector<HTMLInputElement>('[name="form-elapsed"]')!.value = String(Date.now() - loadedAt);
       try {
         const body = new URLSearchParams(new FormData(form) as any).toString();
-        const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
-        if (!res.ok) throw new Error(String(res.status));
+        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body });
+        const out = await res.json().catch(() => null);
+        if (!res.ok || !out?.ok) throw new Error(out?.message || String(res.status));
         steps.forEach((s) => s.classList.remove('active'));
         form.querySelector('.step-nav')!.setAttribute('hidden', '');
         form.querySelector('.tabs')!.setAttribute('hidden', '');
         form.querySelector<HTMLElement>('.success')!.hidden = false;
-      } catch {
-        err.textContent = 'Something went wrong sending your request. Please try again or email us directly.';
+      } catch (ex) {
+        const msg = ex instanceof Error && !/^\d+$/.test(ex.message) ? ex.message : '';
+        err.textContent = msg || 'Something went wrong sending your request. Please try again or email us directly.';
         err.hidden = false;
         submit.disabled = false;
       }

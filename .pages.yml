@@ -314,6 +314,9 @@ content:
       - name: directEmail
         label: "Direct Email"
         type: string
+      - name: formEmail
+        label: "Send Travel Risk form requests to"
+        type: string
       - name: phone
         label: "Phone"
         type: string
