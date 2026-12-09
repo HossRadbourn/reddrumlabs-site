@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/optimize-images.mjs",
+    "build": "astro build && node scripts/optimize-images.mjs && node scripts/write-form-config.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
